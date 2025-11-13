@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MindEase 💜 | Teen Mental Wellness</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  background:linear-gradient(270deg,#8e2de2,#4a00e0,#00c6ff);
+  background-size:600% 600%;
+  animation:gradientFlow 12s ease infinite;
+  min-height:100vh;
+  scroll-behavior: smooth;
+}
+@keyframes gradientFlow{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 20px;border-bottom:1px solid rgba(255,255,255,0.08);
+  z-index:100;
+}
+nav h1{color:#bfe8ff;font-weight:700;letter-spacing:1px;margin:0;}
+nav .links{display:flex;gap:12px;align-items:center}
+nav a{
+  color:#fff;text-decoration:none;padding:6px 8px;border-radius:8px;
+  font-weight:600;transition:0.2s;
+}
+nav a:hover{color:#042A2B;background:rgba(191,232,255,0.85)}
+
+/* HERO */
+header{
+  text-align:center;
+  padding:56px 18px 36px;
+}
+header h2{font-size:2.2em;text-shadow:0 0 20px rgba(255,255,255,0.25);margin:0;}
+header p{opacity:0.95;font-size:1.05em;margin-top:10px;}
+
+/* CARD */
+.container{width:94%;max-width:1000px;margin:20px auto;}
+section{
+  margin:28px auto;
+  background:rgba(255,255,255,0.10);
+  backdrop-filter:blur(10px);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.18);
+  transition:transform 0.25s;
+}
+section:hover{transform:translateY(-4px);}
+h2{text-align:center;margin-bottom:14px;color:#e8f1ff;text-shadow:0 0 8px rgba(255,255,255,0.18);}
+
+/* Buttons / inputs */
+button{
+  background:linear-gradient(90deg,#00c6ff,#8e2de2);
+  border:none;border-radius:10px;color:#fff;
+  padding:8px 14px;font-weight:600;
+  cursor:pointer;margin:6px;
+  transition:all 0.15s ease;
+}
+button:hover{transform:translateY(-2px);opacity:0.98;}
+textarea,input,select{
+  width:100%;padding:10px;border:none;
+  border-radius:10px;margin-top:10px;
+  background:rgba(255,255,255,0.06);
+  color:#fff;resize:none;
+}
+input[type=number]{width:110px;}
+.small{font-size:0.95em;color:rgba(255,255,255,0.85);}
+
+/* table */
+table{width:100%;border-collapse:collapse;margin-top:12px;color:#fff;}
+th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.06);text-align:left;}
+th{background:rgba(255,255,255,0.03);}
+
+/* chat */
+.chat-box{
+  background:rgba(255,255,255,0.06);
+  border-radius:10px;padding:10px;min-height:160px;
+  max-height:320px;overflow-y:auto;
+}
+.msg{padding:8px 12px;border-radius:12px;margin:8px 0;display:inline-block;max-width:75%;word-wrap:break-word;}
+.user{background:linear-gradient(90deg,#00c6ff,#56ccf2);float:right;clear:both;color:#042A2B;}
+.bot{background:linear-gradient(90deg,#8e2de2,#6a00d4);float:left;clear:both;}
+
+/* footer */
+footer{
+  text-align:center;padding:20px;margin-top:26px;color:#bfe8ff;background:rgba(255,255,255,0.03);
+  border-radius:10px;
+}
+
+/* responsive */
+@media (max-width:880px){
+  nav{padding:10px 12px}
+  header h2{font-size:1.6em}
+  .container{width:96%}
+  section{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>🧠 MindEase</h1>
+  <div class="links">
+    <a href="#mood">Mood</a>
+    <a href="#meditation">Meditation</a>
+    <a href="#chat">Chatbot</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#therapists">Therapists</a>
+    <a href="#resources">Resources</a>
+    <a href="#sleep">Sleep</a>
+  </div>
+</nav>
+
+<header>
+  <h2>Welcome to MindEase 💜</h2>
+  <p>Your peaceful corner for mental clarity, reflection, and daily calm.</p>
+</header>
+
+<div class="container">
+
+  <!-- MOOD -->
+  <section id="mood">
+    <h2>😃 Mood Tracker</h2>
+    <div style="text-align:center;margin-bottom:10px">
+      <button onclick="setMood('😄')">😄</button>
+      <button onclick="setMood('🙂')">🙂</button>
+      <button onclick="setMood('😐')">😐</button>
+      <button onclick="setMood('😔')">😔</button>
+      <button onclick="setMood('😢')">😢</button>
+    </div>
+    <textarea id="moodNote" placeholder="Write about your day..."></textarea>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button onclick="saveMood()">Save Mood</button>
+      <button onclick="clearMoods()">Clear All</button>
+    </div>
+
+    <table id="moodTable" aria-live="polite">
+      <thead><tr><th>Date</th><th>Mood</th><th>Note</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- MEDITATION -->
+  <section id="meditation">
+    <h2>🧘 Meditation & Sounds</h2>
+    <div style="text-align:center">
+      <p class="small">Set your timer (seconds):</p>
+      <input type="number" id="timerInput" value="60" min="5">
+      <div style="margin-top:8px">
+        <button id="startTimerBtn">Start</button>
+        <button id="stopTimerBtn">Stop</button>
+      </div>
+      <h3 id="timerDisplay" style="margin-top:10px">Ready</h3>
+    </div>
+
+    <div style="text-align:center;margin-top:14px;">
+      <h3 class="small">🎵 Relaxing Sounds</h3>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+        <button onclick="playSound('rain')">Rain</button>
+        <button onclick="playSound('waves')">Ocean</button>
+        <button onclick="playSound('piano')">Piano</button>
+      </div>
+      <!-- Example royalty-free sample mp3s; you can replace with your own -->
+      <audio id="rain" preload="none" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+      <audio id="waves" preload="none" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+      <audio id="piano" preload="none" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"></audio>
+    </div>
+  </section>
+
+  <!-- CHATBOT -->
+  <section id="chat">
+    <h2>🤖 TheraBot</h2>
+    <div class="chat-box" id="chatBox" aria-live="polite"></div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input type="text" id="userInput" placeholder="Type what’s on your mind..." aria-label="Chat input">
+      <button id="sendBtn">Send</button>
+    </div>
+    <div style="margin-top:10px" class="small">Note: TheraBot is not a replacement for professional or emergency help.</div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <h2>📋 Daily Check-In</h2>
+    <form id="quizForm" style="text-align:center">
+      <label><input type="checkbox" name="q1"> Felt calm today?</label><br>
+      <label><input type="checkbox" name="q2"> Slept well?</label><br>
+      <label><input type="checkbox" name="q3"> Talked to a friend?</label><br>
+      <label><input type="checkbox" name="q4"> Practiced gratitude?</label><br>
+      <div style="margin-top:10px"><button type="submit">Submit</button></div>
+    </form>
+    <p id="quizResult" style="text-align:center;margin-top:10px;"></p>
+  </section>
+
+  <!-- THERAPISTS -->
+  <section id="therapists">
+    <h2>👩‍⚕️ Therapist Directory</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Specialization</th><th>Experience</th><th>Fee</th><th>Mode</th></tr></thead>
+      <tbody>
+        <tr><td>Dr. Asha Rao</td><td>Anxiety, Depression</td><td>8 yrs</td><td>₹700</td><td>Online</td></tr>
+        <tr><td>Mr. Rohit Sharma</td><td>CBT, Stress</td><td>6 yrs</td><td>₹499</td><td>Online</td></tr>
+        <tr><td>Ms. Priya Menon</td><td>Self-Esteem, Teens</td><td>5 yrs</td><td>₹600</td><td>Offline</td></tr>
+        <tr><td>Dr. Meera Kapoor</td><td>Mindfulness</td><td>10 yrs</td><td>₹850</td><td>Online</td></tr>
+        <tr><td>Mr. Aarav Desai</td><td>Career Stress</td><td>4 yrs</td><td>₹550</td><td>Offline</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- RESOURCES -->
+  <section id="resources">
+    <h2>📚 Free Wellness Resources</h2>
+    <table>
+      <thead><tr><th>Resource</th><th>Type</th><th>Link</th></tr></thead>
+      <tbody>
+        <tr><td>Guided Meditation (10 min)</td><td>Video</td><td><a href="https://www.youtube.com/watch?v=inpok4MKVLM" target="_blank" style="color:#bfe8ff;">Watch</a></td></tr>
+        <tr><td>Breathing Techniques</td><td>Audio</td><td><a href="https://www.youtube.com/watch?v=cOO5FdXqq9Q" target="_blank" style="color:#bfe8ff;">Listen</a></td></tr>
+        <tr><td>Mindfulness for Teens</td><td>Website</td><td><a href="https://mindfulnessforteens.com/" target="_blank" style="color:#bfe8ff;">Visit</a></td></tr>
+        <tr><td>National Helpline</td><td>Hotline</td><td><a href="tel:+911234567890" style="color:#bfe8ff;">Call Now</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SLEEP TRACKER -->
+  <section id="sleep">
+    <h2>😴 Sleep Tracker</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center">
+      <label style="display:flex;flex-direction:column;align-items:flex-start;color:#e8f1ff">
+        Bedtime:
+        <input type="time" id="bedTime" style="margin-top:6px;width:150px">
+      </label>
+      <label style="display:flex;flex-direction:column;align-items:flex-start;color:#e8f1ff">
+        Wake time:
+        <input type="time" id="wakeTime" style="margin-top:6px;width:150px">
+      </label>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div style="margin-top:4px">
+          <button id="calcSleepBtn">Calculate</button>
+          <button id="saveSleepBtn">Save Entry</button>
+          <button id="clearSleepBtn">Clear</button>
+        </div>
+      </div>
+    </div>
+    <h3 id="sleepResult" style="text-align:center;margin-top:12px">No sleep logged yet</h3>
+
+    <table id="sleepTable" style="margin-top:12px">
+      <thead><tr><th>Date</th><th>Bed</th><th>Wake</th><th>Duration</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+</div>
+
+<footer>
+  <p>💙💜 MindEase © 2025 | Designed for calm minds and brighter days 🌷</p>
+</footer>
+
+<script>
+/* ---------------------------
+  Initialization & helpers
+   --------------------------- */
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ---------- Mood Tracker ---------- */
+  let selectedMood = "";
+  window.setMood = function(m) { selectedMood = m; alert("Selected mood: " + m); };
+
+  function displayMoods(){
+    const moods = JSON.parse(localStorage.getItem("moods")||"[]");
+    const tbody = document.querySelector("#moodTable tbody");
+    tbody.innerHTML = "";
+    moods.slice().reverse().forEach(e=>{
+      const row = document.createElement("tr");
+      row.innerHTML = `<td>${e.date}</td><td>${e.mood}</td><td>${escapeHtml(e.note||'')}</td>`;
+      tbody.appendChild(row);
+    });
+  }
+  window.saveMood = function(){
+    if(!selectedMood) return alert("Choose a mood first!");
+    const note = document.getElementById("moodNote").value || "";
+    const moods = JSON.parse(localStorage.getItem("moods")||"[]");
+    moods.push({date:new Date().toLocaleString(),mood:selectedMood,note});
+    localStorage.setItem("moods", JSON.stringify(moods));
+    selectedMood = "";
+    document.getElementById("moodNote").value = "";
+    displayMoods();
+  };
+  window.clearMoods = function(){
+    if(!confirm("Clear all saved moods?")) return;
+    localStorage.removeItem("moods");
+    displayMoods();
+  };
+  displayMoods();
+
+  /* ---------- Meditation Timer & Sounds ---------- */
+  let timer = null;
+  const timerDisplay = document.getElementById("timerDisplay");
+  window.startTimer = function(){
+    let t = parseInt(document.getElementById("timerInput").value,10);
+    if(isNaN(t) || t <= 0) return alert("Enter a valid number of seconds (min 5).");
+    clearInterval(timer);
+    timerDisplay.textContent = `${t}s`;
+    timer = setInterval(()=> {
+      t--;
+      timerDisplay.textContent = (t>0) ? `${t}s` : "Done!";
+      if(t<=0){ clearInterval(timer); alert("Meditation complete 🌟"); }
+    },1000);
+  };
+  window.stopTimer = function(){ clearInterval(timer); timerDisplay.textContent = "Stopped"; };
+
+  document.getElementById("startTimerBtn").addEventListener("click", window.startTimer);
+  document.getElementById("stopTimerBtn").addEventListener("click", window.stopTimer);
+
+  window.playSound = function(id){
+    const a = document.getElementById(id);
+    if(!a) return;
+    try{
+      if(a.paused){ a.currentTime = 0; a.play(); }
+      else { a.pause(); a.currentTime = 0; }
+    } catch(e){
+      alert("Audio play blocked by browser — user gesture required.");
+    }
+  };
+
+  /* ---------- Enhanced Chatbot ---------- */
+  const chatBox = document.getElementById("chatBox");
+  const userInput = document.getElementById("userInput");
+  const sendBtn = document.getElementById("sendBtn");
+
+  function appendMsg(text, type){
+    const div = document.createElement("div");
+    div.className = "msg " + (type === 'user' ? 'user' : 'bot');
+    div.textContent = text;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  // starter
+  appendMsg("Hi — I am MindEase. I can listen, offer breathing exercises, or point you to resources. If you are in immediate danger, please call emergency services.", "bot");
+
+  function generateResponse(rawText){
+    const text = (rawText || "").toLowerCase();
+
+    // patterns and replies
+    const patterns = [
+      {k: ["sad","depress","hopeless","worthless","cry","tear"], reps:[
+        "It’s okay to feel sad — your feelings are valid. Would you like a short grounding exercise?",
+        "I’m sorry you’re going through this. Try breathing slowly with me: in for 4, hold 4, out 4.",
+        "You matter. If things feel overwhelming, consider reaching out to someone you trust or a helpline."
+      ]},
+      {k: ["anxious","anxiety","panic","nervous","worried"], reps:[
+        "When anxiety hits, grounding helps. Name 5 things you can see, 4 things you can touch, 3 you can hear.",
+        "Slow, steady breaths can calm your nervous system. Want a guided 2-minute breathing?",
+        "You're not alone — small steps (like a short walk) can reduce tension."
+      ]},
+      {k: ["sleep","insomnia","tired","restless","sleepless"], reps:[
+        "Try dimming screens 30 minutes before bed and a short journaling routine to clear your mind.",
+        "A consistent bedtime helps your body clock. Would you like me to log your sleep in the Sleep Tracker?",
+        "Relaxing sounds and a short breathing exercise before bed often help — try 'Rain' or 'Waves' above."
+      ]},
+      {k: ["stress","pressure","exam","school","study"], reps:[
+        "Break tasks into tiny steps. One step completed is progress — celebrate it.",
+        "You can try the Pomodoro technique: 25 minutes work, 5 minutes break. Short breaks help focus.",
+        "Remember: your worth isn't defined by any single grade. You're learning and that's important."
+      ]},
+      {k: ["friend","lonely","alone","social","friendship"], reps:[
+        "Feeling lonely can be tough. A small message to someone could open a connection.",
+        "Building friendships takes time — try sharing something small about your day with someone you trust.",
+        "You deserve supportive people. If in doubt, reaching out is brave and okay."
+      ]},
+      {k: ["parent","family","home","arguments"], reps:[
+        "Family can be complicated. Writing your feelings first can make conversations clearer.",
+        "If talking feels hard, try planning what you'd like to say — short and calm works well.",
+        "It's okay to set boundaries gently. Your emotions matter and you deserve respect."
+      ]},
+      {k: ["motivation","stuck","can't","cant","lazy"], reps:[
+        "Start with one tiny task — small wins build momentum.",
+        "It’s okay to rest. Resting restores energy and helps progress later.",
+        "Replace 'I must' with 'I will try one small thing' and notice how it feels."
+      ]},
+      {k: ["thank","thanks","thankyou"], reps:[
+        "You're welcome — glad to be here for you 💜",
+        "Anytime — keep being kind to yourself.",
+        "Happy to help. Remember to notice small positives today."
+      ]}
+    ];
+
+    for(const p of patterns){
+      if(p.k.some(k => text.includes(k))){
+        const choice = p.reps[Math.floor(Math.random()*p.reps.length)];
+        return choice;
+      }
+    }
+
+    // fallback empathetic responses
+    const fallback = [
+      "I hear you. Would you like to tell me more about that?",
+      "That sounds important — how did that make you feel?",
+      "I’m here with you. You can take your time to share.",
+      "Your feelings are valid — thank you for sharing them with me."
+    ];
+    return fallback[Math.floor(Math.random()*fallback.length)];
+  }
+
+  function sendMessage(){
+    const raw = userInput.value.trim();
+    if(!raw) return;
+    appendMsg(raw, "user");
+    userInput.value = "";
+    // small typing delay
+    setTimeout(()=> {
+      const reply = generateResponse(raw);
+      appendMsg(reply, "bot");
+    }, 600);
+  }
+
+  sendBtn.addEventListener('click', sendMessage);
+  userInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendMessage(); } });
+
+  /* ---------- Quiz ---------- */
+  document.getElementById("quizForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const cboxes = Array.from(e.target.querySelectorAll("input[type='checkbox']"));
+    let score = cboxes.reduce((s,cb) => s + (cb.checked?1:0), 0);
+    const res = document.getElementById("quizResult");
+    if(score >= 3) res.textContent = "You're doing great today! Keep shining 💫";
+    else if(score === 2) res.textContent = "Not bad — consider a small act of self-care today 💙";
+    else res.textContent = "Take a deep breath and care for yourself — small steps help 🌱";
+  });
+
+  /* ---------- Sleep Tracker ---------- */
+  function calcSleepDuration(bed, wake){
+    const [bh,bm] = bed.split(":").map(Number);
+    const [wh,wm] = wake.split(":").map(Number);
+    if(isNaN(bh) || isNaN(wh)) return null;
+    let start = bh*60 + (bm||0);
+    let end = wh*60 + (wm||0);
+    if(end <= start) end += 24*60;
+    const mins = end - start;
+    const hh = Math.floor(mins/60);
+    const mm = mins % 60;
+    return `${hh}h ${mm}m`;
+  }
+
+  function renderSleepTable(){
+    const sleeps = JSON.parse(localStorage.getItem("mindease_sleep")||"[]");
+    const tbody = document.querySelector("#sleepTable tbody");
+    tbody.innerHTML = "";
+    sleeps.slice().reverse().forEach(s => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${s.date}</td><td>${s.bed}</td><td>${s.wake}</td><td>${s.duration}</td>`;
+      tbody.appendChild(tr);
+    });
+    document.getElementById("sleepResult").textContent = sleeps.length ? "Recent sleep entries shown below" : "No sleep logged yet";
+  }
+
+  document.getElementById("calcSleepBtn").addEventListener("click", function(){
+    const bed = document.getElementById("bedTime").value;
+    const wake = document.getElementById("wakeTime").value;
+    if(!bed || !wake) return alert("Enter both Bedtime and Wake time.");
+    const dur = calcSleepDuration(bed, wake);
+    document.getElementById("sleepResult").textContent = `Estimated sleep: ${dur}`;
+  });
+
+  document.getElementById("saveSleepBtn").addEventListener("click", function(){
+    const bed = document.getElementById("bedTime").value;
+    const wake = document.getElementById("wakeTime").value;
+    if(!bed || !wake) return alert("Enter both Bedtime and Wake time before saving.");
+    const dur = calcSleepDuration(bed, wake);
+    const sleeps = JSON.parse(localStorage.getItem("mindease_sleep")||"[]");
+    sleeps.push({date: new Date().toLocaleString(), bed, wake, duration: dur});
+    localStorage.setItem("mindease_sleep", JSON.stringify(sleeps));
+    renderSleepTable();
+    document.getElementById("bedTime").value = "";
+    document.getElementById("wakeTime").value = "";
+    alert("Sleep entry saved.");
+  });
+
+  document.getElementById("clearSleepBtn").addEventListener("click", function(){
+    if
